@@ -1,4 +1,4 @@
-FROM node:26-alpine AS build
+FROM node:26.15.0-alpine3.25 AS build
 WORKDIR /app
 
 RUN npm install -g corepack && corepack enable
@@ -19,5 +19,5 @@ ENV VITE_DOMAIN=$VITE_DOMAIN \
 
 RUN pnpm run build
 
-FROM caddy:2
+FROM caddy:2.11.9
 COPY --from=build /app/dist /srv

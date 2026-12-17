@@ -1,5 +1,5 @@
 # Build executable
-FROM golang:1.26.4-alpine AS builder
+FROM golang:1.27.5-alpine3.25 AS builder
 
 RUN apk add --no-cache git ffmpeg
 
@@ -13,7 +13,7 @@ COPY . .
 RUN CGO_ENABLED=0 go build -o api ./cmd/main.go
 
 # Run
-FROM alpine:3.23.4
+FROM alpine:3.25.1
 
 RUN apk add --no-cache ffmpeg
 

@@ -5,6 +5,7 @@ export default antfu({
   rules: {
     'eol-last': ['error', 'always'],
     'style/operator-linebreak': ['warn', 'after'],
+    'antfu/reasonable-newline': 'off',
     'unicorn/prefer-node-protocol': 'off',
     'no-unused-vars': 'warn',
     'prefer-const': 'error',

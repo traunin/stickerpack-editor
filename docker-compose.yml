@@ -2,7 +2,7 @@ name: stickerpack
 
 services:
   postgres:
-    image: postgres:18
+    image: postgres:18.7
     container_name: stickerpack-db
     environment:
       POSTGRES_USER: ${DB_USER}
@@ -20,7 +20,7 @@ services:
       retries: 5
 
   postgres-backup:
-    image: tiredofit/db-backup
+    image: nfrastack/db-backup:5.2.0
     container_name: stickerpack-backup
     volumes:
       - ./backups:/backup
@@ -28,10 +28,10 @@ services:
       CONTAINER_NAME: stickerpack-backup
 
       BACKUP_JOB_CONCURRENCY: 1     # Only run one job at a time
-      DEFAULT_CHECKSUM: MD5        # Create a SHA1 checksum
+      DEFAULT_CHECKSUM: MD5        # Create an MD5 checksum
       DEFAULT_COMPRESSION: GZ     # Compress with GZIP
       DEFAULT_BACKUP_INTERVAL: 720   # Backup twice a day
-      DEFAULT_BACKUP_BEGIN: 0400      # Start backing up at 4 am
+      DEFAULT_BACKUP_BEGIN: "0400"      # Start backing up at 4 am
       DEFAULT_CLEANUP_TIME: 10080    # Cleanup backups after a week
 
       DB01_TYPE: postgres

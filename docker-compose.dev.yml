@@ -1,7 +1,7 @@
 name: stickerpack-dev
 services:
   postgres:
-    image: postgres:18
+    image: postgres:18.7
     container_name: stickerpack-db-dev
     environment:
       POSTGRES_USER: ${DB_USER}
@@ -63,7 +63,7 @@ services:
     networks: [internal]
 
   caddy:
-    image: caddy:2
+    image: caddy:2.11.9
     container_name: stickerpack-edge-dev
     ports:
       - "80:80"
